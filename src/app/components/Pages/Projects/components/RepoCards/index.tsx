@@ -21,12 +21,7 @@ export const RepoCards = () => {
 
   const getGithubRepos = async () => {
     const response = await fetch(
-      `https://api.github.com/users/${process.env.NEXT_PUBLIC_GITHUB_USERNAME}/repos?sort=updated`,
-      {
-        next: {
-          revalidate: 60 * 60, // 1 hour
-        },
-      },
+      `https://api.github.com/users/${process.env.NEXT_PUBLIC_GITHUB_USERNAME}/repos?sort=pushed&direction=desc&per_page=100`,
     );
     const data = await response.json();
 
@@ -83,7 +78,9 @@ export const RepoCards = () => {
                   <Clock />
 
                   <span>
-                    {format(new Date(repo.updated_at), 'MMM dd, yyyy')}
+                    {repo.pushed_at
+                      ? format(new Date(repo.pushed_at), 'MMM dd, yyyy')
+                      : '—'}
                   </span>
                 </div>
 

@@ -1,0 +1,204 @@
+{
+  "experience": [
+    {
+      "organization": "GEPAM",
+      "url": "https://gepam.adm.br/",
+      "roles": [
+        {
+          "startDate": "2026-04-07",
+          "endDate": null,
+          "translations": {
+            "pt-BR": {
+              "title": "Desenvolvedor Fullstack",
+              "activities": [
+                "Desenvolvi um core unificado para os sistemas internos, centralizando funcionalidades compartilhadas e estabelecendo uma base arquitetural reutilizável entre os produtos.",
+                "Conduzi a modernização completa do sistema de controle interno legado, originalmente desenvolvido em Delphi, migrando sua estrutura para uma aplicação web utilizando React e .NET.",
+                "Criei templates e estruturas padronizadas de projetos para acelerar a inicialização e o desenvolvimento de novos produtos da empresa.",
+                "Conduzi refatorações extensivas em frontend e backend, reduzindo aproximadamente 40% da base de código legado por meio da remoção de código obsoleto, componentização e reorganização da arquitetura.",
+                "Projetei e configurei a infraestrutura AWS para quatro ambientes de aplicação, contemplando frontends no Amplify, backends em EC2, RDS, ECR e pipelines de CI/CD com CodePipeline, CodeBuild e CodeDeploy, além de serviços como SES e IAM.",
+                "Reestruturei mecanismos de autenticação e gerenciamento de sessões, implementando refresh tokens, proteção contra CSRF e melhorias no controle de acesso. Também desenvolvi funcionalidades de gestão de usuários e permissões.",
+                "Modelei regras de negócio complexas relacionadas a indicadores e avaliações municipais, além de otimizar processos de importação e processamento de dados históricos.",
+                "Desenvolvi funcionalidades fullstack com React, .NET 8 e MySQL, atuando desde a modelagem de dados e organização das camadas de negócio até interfaces e integrações entre sistemas.",
+                "Desenvolvi funcionalidades baseadas em LLMs, integrando a OpenAI API (GPT-5.5) às aplicações para oferecer assistência contextualizada aos usuários e validar a consistência de respostas com base em informações estruturadas do sistema e documentos anexados."
+              ]
+            },
+            "en-US": {
+              "title": "Full-Stack Developer",
+              "activities": [
+                "Developed a unified core for internal applications, centralizing shared functionality and establishing a reusable architectural foundation across products.",
+                "Led the complete modernization of a legacy internal control system originally built with Delphi, migrating it to a web application using React and .NET.",
+                "Created standardized project templates and structures to accelerate the setup and development of new company products.",
+                "Refactored frontend and backend codebases, reducing legacy code by approximately 40% through obsolete code removal, componentization, and architectural restructuring.",
+                "Designed and configured AWS infrastructure for four application environments, including Amplify frontends, EC2 backends, RDS, ECR, and CI/CD pipelines using CodePipeline, CodeBuild, and CodeDeploy, alongside services such as SES and IAM.",
+                "Reworked authentication and session management mechanisms, implementing refresh tokens, CSRF protection, and improved access control. Also developed user and permission management features.",
+                "Designed complex business rules for municipal indicators and assessment workflows, while optimizing historical data import and processing operations.",
+                "Developed full-stack features using React, .NET 8, and MySQL, working across data modeling, business logic layers, user interfaces, and system integrations.",
+                "Developed LLM-powered application features by integrating the OpenAI API (GPT-5.5), enabling contextual user assistance and response consistency validation based on structured application data and supporting document analysis."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "organization": "AIKO",
+      "url": "https://aiko.digital/",
+      "roles": [
+        {
+          "startDate": "2024-12-09",
+          "endDate": "2026-04-01",
+          "translations": {
+            "pt-BR": {
+              "title": "Analista de Desenvolvimento de Sistemas",
+              "activities": [
+                "Desenvolvi e evoluí produtos voltados ao monitoramento em tempo real, geolocalização e gestão operacional de frotas e equipamentos industriais.",
+                "Realizei otimizações de performance em módulos de mapas e visualização geoespacial, reduzindo em aproximadamente 60% o consumo de recursos por meio de melhorias de renderização, virtualização e processamento de dados.",
+                "Desenvolvi funcionalidades envolvendo visualização de rotas, clusterização de ativos, ferramentas de medição geográfica e monitoramento operacional em tempo real.",
+                "Atuei em uma arquitetura baseada em micro-frontends, contribuindo para aplicações construídas com Vue 2, Vue 3, Nuxt, Quasar, Razor e HTMX.",
+                "Participei da implementação da internacionalização (i18n) de funcionalidades estratégicas da plataforma, ampliando a cobertura para clientes de diferentes países.",
+                "Contribuí para a evolução de dashboards e painéis configuráveis utilizados no acompanhamento operacional de frotas e equipamentos.",
+                "Participei de refinamentos técnicos, plannings e estimativas de esforço, colaborando na definição de abordagens de implementação e viabilidade das entregas.",
+                "Investiguei e resolvi incidentes envolvendo frontend e backend, contribuindo para a estabilidade e continuidade operacional da plataforma.",
+                "Colaborei com equipes de Produto, QA e Backend em entregas de alta complexidade, mantendo baixo índice de retrabalho e qualidade técnica."
+              ]
+            },
+            "en-US": {
+              "title": "Systems Development Analyst",
+              "activities": [
+                "Developed and maintained products focused on real-time monitoring, geolocation, and operational management of fleets and industrial equipment.",
+                "Optimized map and geospatial visualization modules, reducing resource consumption by approximately 60% through rendering, virtualization, and data processing improvements.",
+                "Implemented features involving route visualization, asset clustering, geographic measurement tools, and real-time operational monitoring.",
+                "Worked within a micro-frontend architecture, contributing to applications built with Vue 2, Vue 3, Nuxt, Quasar, Razor, and HTMX.",
+                "Contributed to the implementation of internationalization (i18n) for strategic platform features, expanding support for customers in different countries.",
+                "Improved configurable dashboards and monitoring panels used to track fleet and equipment operations.",
+                "Participated in technical refinements, sprint planning, and effort estimation, helping define implementation approaches and assess delivery feasibility.",
+                "Investigated and resolved frontend and backend incidents, contributing to platform stability and operational continuity.",
+                "Collaborated with Product, QA, and Backend teams on complex deliveries, maintaining low rework rates and strong technical quality."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "organization": "KOR Solutions",
+      "url": "https://www.kor.solutions/",
+      "roles": [
+        {
+          "startDate": "2023-01-02",
+          "endDate": "2024-12-06",
+          "translations": {
+            "pt-BR": {
+              "title": "Desenvolvedor Frontend Júnior",
+              "activities": [
+                "Participei da modernização da plataforma, contribuindo para a migração de uma arquitetura monolítica para um ecossistema baseado em micro-frontends e backend serverless com AWS Lambda.",
+                "Participei da definição de decisões técnicas relacionadas à arquitetura frontend, padrões de desenvolvimento e estratégias de integração entre micro-frontends.",
+                "Desenvolvi e evoluí o Design System compartilhado da empresa utilizando Turborepo, Storybook e publicação privada via Azure DevOps, garantindo consistência visual e reutilização entre múltiplos produtos.",
+                "Liderei o desenvolvimento de um motor de formulários dinâmicos baseado em configuração JSON, com validações complexas, regras condicionais, persistência automática e acessibilidade via teclado, reduzindo o tempo de cadastro em aproximadamente 60%.",
+                "Implementei funcionalidades de autenticação utilizando AWS Cognito, incluindo autenticação multifator (MFA) e controle seguro de sessões.",
+                "Desenvolvi funcionalidades em tempo real utilizando Firebase, incluindo sistemas de comunicação entre usuários e sincronização de dados.",
+                "Atuei em code reviews, refinamentos técnicos, plannings e estimativas com Planning Poker, contribuindo para decisões de implementação e evolução dos produtos.",
+                "Monitorei indicadores de qualidade por meio de Sentry e Hotjar, identificando gargalos de usabilidade e contribuindo para a redução de aproximadamente 40% nos chamados de suporte.",
+                "Trabalhei com testes automatizados, princípios SOLID e componentização avançada, contribuindo para a escalabilidade e manutenção dos sistemas."
+              ]
+            },
+            "en-US": {
+              "title": "Junior Frontend Developer",
+              "activities": [
+                "Contributed to the platform's modernization, helping migrate a monolithic architecture to a micro-frontend ecosystem with a serverless backend powered by AWS Lambda.",
+                "Participated in technical decisions involving frontend architecture, development standards, and integration strategies across micro-frontends.",
+                "Developed and maintained the company's shared Design System using Turborepo, Storybook, and private package publishing through Azure DevOps, ensuring visual consistency and reuse across multiple products.",
+                "Led the development of a JSON-based dynamic form engine supporting complex validations, conditional rules, automatic persistence, and keyboard accessibility, reducing registration time by approximately 60%.",
+                "Implemented authentication features using AWS Cognito, including multi-factor authentication (MFA) and secure session management.",
+                "Developed real-time features using Firebase, including user communication and data synchronization systems.",
+                "Participated in code reviews, technical refinements, sprint planning, and Planning Poker estimation, contributing to implementation decisions and product evolution.",
+                "Monitored quality indicators through Sentry and Hotjar, identifying usability bottlenecks and contributing to an approximately 40% reduction in support requests.",
+                "Worked with automated testing, SOLID principles, and advanced componentization to improve system scalability and long-term maintainability."
+              ]
+            }
+          }
+        },
+        {
+          "startDate": "2021-10-20",
+          "endDate": "2022-12-31",
+          "translations": {
+            "pt-BR": {
+              "title": "Desenvolvedor Frontend — Estágio",
+              "activities": [
+                "Desenvolvi novas telas no portal administrativo, implementando interfaces para os fluxos internos da plataforma.",
+                "Atuei no desenvolvimento do novo portal do cliente (KOR Client), contribuindo para um aumento de 30% na conversão de acordos realizados pela plataforma.",
+                "Desenvolvi um chat utilizando WebSocket, permitindo a comunicação em tempo real entre usuários.",
+                "Investiguei e corrigi problemas visuais e lógicos, contribuindo para a estabilidade e a usabilidade dos produtos.",
+                "Realizei ajustes em consultas GraphQL e no gerenciamento de estado com Redux, integrando as interfaces aos dados e serviços da plataforma.",
+                "Contribuí para a manutenção de endpoints em Adonis, realizando ajustes nas integrações entre frontend e backend."
+              ]
+            },
+            "en-US": {
+              "title": "Frontend Developer — Internship",
+              "activities": [
+                "Developed new screens for the administrative portal, implementing interfaces for internal platform workflows.",
+                "Worked on the development of the new customer portal (KOR Client), contributing to a 30% increase in completed agreement conversions.",
+                "Developed a chat using WebSocket, enabling real-time communication between users.",
+                "Investigated and resolved visual and logic issues, contributing to product stability and usability.",
+                "Updated GraphQL queries and Redux state management, integrating user interfaces with platform data and services.",
+                "Contributed to the maintenance of Adonis endpoints, updating integrations between frontend and backend."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "organization": "Fai - Centro Universitário de Adamantina",
+      "url": "https://portal.unifai.com.br/novo-portal/",
+      "startDate": "2023-01-02",
+      "endDate": "2026-12-02",
+      "translations": {
+        "pt-BR": {
+          "title": "Bacharelado em Ciência da Computação",
+          "activities": [
+            "Atualmente estou cursando o curso de Ciência da Computação, buscando me aprofundar cada vez mais na área de desenvolvimento de software.",
+            "Já tive contato com diversas áreas da computação, desde suas bases teóricas até o desenvolvimento em si",
+            "Ao longo do curso, terei contato com diversas áreas da computação, como desenvolvimento web, desenvolvimento mobile, desenvolvimento de jogos, inteligência artificial, entre outras."
+          ]
+        },
+        "en-US": {
+          "title": "Bachelor's Degree in Computer Science",
+          "activities": [
+            "I am currently studying Computer Science, seeking to deepen my knowledge in the area of software development.",
+            "I have already had contact with several areas of computing, from its theoretical bases to development itself.",
+            "Throughout the course, I will have contact with several areas of computing, such as web development, mobile development, game development, artificial intelligence, among others."
+          ]
+        }
+      }
+    },
+    {
+      "organization": "ETEC Prof. Eudécio Luiz Vicente",
+      "url": "http://eteceudecioadamantina.com.br/",
+      "startDate": "2020-01-02",
+      "endDate": "2022-12-31",
+      "translations": {
+        "pt-BR": {
+          "title": "Técnico em Desenvolvimento de Sistemas",
+          "activities": [
+            "Nesse curso foi onde tive o primeiro contato com a área de desenvolvimento de software, e foi onde decidi que era isso que eu queria fazer.",
+            "Aprendi a base do desenvolvimento, desde como funciona um computador até como desenvolver um sistema web.",
+            "Também tive contato com diversas linguagens de programação, como Java, C#, PHP, Flutter, entre outras.",
+            "Além das linguagens de programação, também aprendi sobre banco de dados, redes de computadores e design gráfico."
+          ]
+        },
+        "en-US": {
+          "title": "Technical Course in Systems Development",
+          "activities": [
+            "In this course was where I had the first contact with the area of software development, and it was where I decided that this was what I wanted to do.",
+            "I learned the basics of development, from how a computer works to how to develop a web system.",
+            "I also had contact with several programming languages, such as Java, C#, PHP, Flutter, among others.",
+            "In addition to programming languages, I also learned about databases, computer networks and graphic design."
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@ export interface IGithubRepository {
   language: string;
   stargazers_count: number;
   forks_count: number;
-  updated_at: string;
+  pushed_at: string | null;
   created_at: string;
   topics: string[];
 }

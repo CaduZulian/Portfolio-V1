@@ -1,7 +1,33 @@
+import careerData from '../../data/career.json';
 import { LanguagesEnum } from './languages';
 
-const createLocalDate = (year: number, month: number, day: number) => {
-  return new Date(year, month - 1, day);
+type ITranslation = {
+  title: string;
+  activities: string[];
+};
+
+type IEntry = {
+  startDate: string;
+  endDate: string | null;
+  translations: {
+    [K in LanguagesEnum]: ITranslation;
+  };
+};
+
+type ICompany = {
+  organization: string;
+  url: string;
+  roles: IEntry[];
+};
+
+type IEducation = IEntry & {
+  organization: string;
+  url: string;
+};
+
+type ICareerData = {
+  experience: ICompany[];
+  education: IEducation[];
 };
 
 export type IDescription =
@@ -40,234 +66,97 @@ export type ICareer = {
   }[];
 };
 
+const data: ICareerData = careerData;
+
+const createLocalDate = (value: string): Date => {
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    throw new Error(`career.json: data inválida "${value}". Use AAAA-MM-DD.`);
+  }
+
+  return date;
+};
+
+const createDescription = (
+  entry: IEntry,
+  organization: string,
+  language: LanguagesEnum,
+): IDescription => {
+  const translation = entry.translations[language];
+  if (
+    !translation.title.trim() ||
+    !translation.activities.length ||
+    translation.activities.some((activity) => !activity.trim())
+  ) {
+    throw new Error(
+      `career.json: preencha o título e as atividades (${organization}, ${language}).`,
+    );
+  }
+
+  const startDate = createLocalDate(entry.startDate);
+  const description = {
+    name: `${translation.title}${language === LanguagesEnum.PT_BR ? ' na ' : ' at '}`,
+    organization,
+    startDate,
+    activityDescription: translation.activities,
+  };
+
+  if (entry.endDate === null) {
+    return { ...description, isFinished: false };
+  }
+
+  const endDate = createLocalDate(entry.endDate);
+  if (endDate < startDate) {
+    throw new Error(`career.json: término anterior ao início (${organization}).`);
+  }
+
+  return { ...description, isFinished: true, endDate };
+};
+
+const createCareer = (language: LanguagesEnum): ICareer[LanguagesEnum] => {
+  if (!data.experience.length || !data.education.length) {
+    throw new Error(
+      'career.json: experiência e formação precisam de pelo menos um item.',
+    );
+  }
+
+  return [
+    {
+      optionName: language === LanguagesEnum.PT_BR ? 'Experiência' : 'Experience',
+      list: data.experience.map((company) => {
+        if (!company.organization.trim() || !company.roles.length) {
+          throw new Error('career.json: preencha a empresa e pelo menos um cargo.');
+        }
+
+        return {
+          name: company.organization,
+          url: company.url,
+          subItems: company.roles.map((role) => ({
+            name: role.translations[language].title,
+            description: createDescription(role, company.organization, language),
+          })),
+        };
+      }),
+    },
+    {
+      optionName: language === LanguagesEnum.PT_BR ? 'Formação' : 'Education',
+      list: data.education.map((entry) => ({
+        name: entry.translations[language].title,
+        url: entry.url,
+        description: createDescription(entry, entry.organization, language),
+      })),
+    },
+  ];
+};
+
 export const careerWithTranslations: ICareer = {
-  [LanguagesEnum.PT_BR]: [
-    {
-      optionName: 'Experiência',
-      list: [
-        {
-          name: 'AIKO',
-          url: 'https://aiko.digital/',
-          subItems: [
-            {
-              name: 'Analista de Desenvolvimento de Sistemas I',
-              description: {
-                name: 'Analista de Desenvolvimento de Sistemas I na ',
-                organization: 'AIKO',
-                startDate: createLocalDate(2024, 12, 9),
-                endDate: createLocalDate(2026, 4, 1),
-                isFinished: true,
-                activityDescription: [
-                  'Desenvolvimento de novas telas e componentes.',
-                  'Criação de interfaces seguindo a identidade visual da empresa.',
-                  'Gerenciamento de micro-frontends em múltiplas linguagens.',
-                  'Criação de mapas complexos, flexíveis e robustos.',
-                  'Otimizações de performance',
-                  'Implementação de internacionalização do sistema.',
-                  'Desenvolvimento de painéis de monitoramento personalizáveis.',
-                  'Suporte técnico e correção de bugs.',
-                  'Atuações pontuais no backend para ajustes e novas funcionalidades.',
-                ],
-              },
-            },
-          ],
-        },
-        {
-          name: 'KOR Solutions',
-          url: 'https://www.kor.solutions/',
-          subItems: [
-            {
-              name: 'Desenvolvedor Front-end - Júnior',
-              description: {
-                name: 'Desenvolvedor Front-end - Júnior na ',
-                organization: 'KOR Solutions',
-                startDate: createLocalDate(2023, 1, 2),
-                endDate: createLocalDate(2024, 12, 6),
-                isFinished: true,
-                activityDescription: [
-                  'Criação de biblioteca para design system',
-                  'Componentização do sistema utilizando micro front-ends',
-                  'Desenvolvimento de formulários parametrizáveis com persistência de dados e validações complexas',
-                  'Criação de designs para o portal seguindo o design system',
-                  'Criação de novas telas realizando consultas no firebase',
-                  'Suporte técnico e correções de bugs ',
-                  'Desenvolvimento de scripts para manipulação de dados',
-                  'Desenvolvimento de funções lambda',
-                ],
-              },
-            },
-            {
-              name: 'Desenvolvedor Front-end - Estágio',
-              description: {
-                name: 'Desenvolvedor Front-end - Estágio na ',
-                organization: 'KOR Solutions',
-                startDate: createLocalDate(2021, 10, 20),
-                endDate: createLocalDate(2022, 12, 31),
-                isFinished: true,
-                activityDescription: [
-                  'Criação de novas telas no portal de admin',
-                  'Criação de um novo portal do cliente',
-                  'Criação de um chat utilizando websocket',
-                  'Correções de bugs visuais e lógicos ',
-                  'Ajustes de requests em GraphQL e Redux',
-                  'Manutenção de endpoints em ADONIS',
-                ],
-              },
-            },
-          ],
-        },
-      ],
-    },
-    {
-      optionName: 'Formação',
-      list: [
-        {
-          name: 'Bacharelado em Ciência da Computação',
-          url: 'https://portal.unifai.com.br/novo-portal/',
-          description: {
-            name: 'Bacharelado em Ciência da Computação na ',
-            organization: 'Fai - Centro Universitário de Adamantina',
-            startDate: createLocalDate(2023, 1, 2),
-            isFinished: false,
-            activityDescription: [
-              'Atualmente estou cursando o curso de Ciência da Computação, buscando me aprofundar cada vez mais na área de desenvolvimento de software.',
-              'Já tive contato com diversas áreas da computação, desde suas bases teóricas até o desenvolvimento em si',
-              'Ao longo do curso, terei contato com diversas áreas da computação, como desenvolvimento web, desenvolvimento mobile, desenvolvimento de jogos, inteligência artificial, entre outras.',
-            ],
-          },
-        },
-        {
-          name: 'Técnico em Desenvolvimento de Sistemas',
-          url: 'http://eteceudecioadamantina.com.br/',
-          description: {
-            name: 'Ensino Médio integrado ao Técnico em Desenvolvimento de Sistemas na ',
-            organization: 'ETEC Prof. Eudécio Luiz Vicente',
-            startDate: createLocalDate(2020, 1, 2),
-            endDate: createLocalDate(2022, 12, 31),
-            isFinished: true,
-            activityDescription: [
-              'Nesse curso foi onde tive o primeiro contato com a área de desenvolvimento de software, e foi onde decidi que era isso que eu queria fazer.',
-              'Aprendi a base do desenvolvimento, desde como funciona um computador até como desenvolver um sistema web.',
-              'Também tive contato com diversas linguagens de programação, como Java, C#, PHP, Flutter, entre outras.',
-              'Além das linguagens de programação, também aprendi sobre banco de dados, redes de computadores e design gráfico.',
-            ],
-          },
-        },
-      ],
-    },
-  ],
-  [LanguagesEnum.EN_US]: [
-    {
-      optionName: 'Experience',
-      list: [
-        {
-          name: 'AIKO',
-          url: 'https://aiko.digital/',
-          subItems: [
-            {
-              name: 'Front-end Developer - Junior',
-              description: {
-                name: 'Front-end Developer - Junior at ',
-                organization: 'AIKO',
-                startDate: createLocalDate(2024, 12, 9),
-                isFinished: false,
-                activityDescription: [
-                  'Development of new screens and components.',
-                  "Creation of interfaces following the company's visual identity.",
-                  'Management of micro-frontends in multiple languages.',
-                  'Development of complex, flexible, and robust maps.',
-                  'Performance optimizations.',
-                  'Implementation of system internationalization.',
-                  'Development of customizable monitoring dashboards.',
-                  'Technical support and bug fixing.',
-                  'Occasional backend contributions for adjustments and new features.',
-                ],
-              },
-            },
-          ],
-        },
-        {
-          name: 'KOR Solutions',
-          url: 'https://www.kor.solutions/',
-          subItems: [
-            {
-              name: 'Front-end Developer - Junior',
-              description: {
-                name: 'Front-end Developer - Junior at ',
-                organization: 'KOR Solutions',
-                startDate: createLocalDate(2023, 1, 2),
-                endDate: createLocalDate(2024, 12, 6),
-                isFinished: true,
-                activityDescription: [
-                  'Creation of a design system library',
-                  'Componentization of the system using micro front-ends',
-                  'Development of parameterizable forms with data persistence and complex validations',
-                  'Creation of designs for the portal following the design system',
-                  'Development of new screens by querying Firebase',
-                  'Technical support and bug fixes',
-                  'Development of scripts for data manipulation',
-                  'Development of Lambda functions',
-                ],
-              },
-            },
-            {
-              name: 'Front-end Developer - Internship',
-              description: {
-                name: 'Front-end Developer - Internship at ',
-                organization: 'KOR Solutions',
-                startDate: createLocalDate(2021, 10, 20),
-                endDate: createLocalDate(2022, 12, 31),
-                isFinished: true,
-                activityDescription: [
-                  'Creation of new screens on the admin portal',
-                  'Development of a new client portal',
-                  'Creation of a chat using WebSocket',
-                  'Visual and logical bug fixes',
-                  'Adjustments of requests in GraphQL and Redux',
-                  'Maintenance of endpoints in ADONIS',
-                ],
-              },
-            },
-          ],
-        },
-      ],
-    },
-    {
-      optionName: 'Education',
-      list: [
-        {
-          name: "Bachelor's Degree in Computer Science",
-          url: 'https://portal.unifai.com.br/novo-portal/',
-          description: {
-            name: "Bachelor's Degree in Computer Science at ",
-            organization: 'Fai - Centro Universitário de Adamantina',
-            startDate: createLocalDate(2023, 1, 2),
-            isFinished: false,
-            activityDescription: [
-              'I am currently studying Computer Science, seeking to deepen my knowledge in the area of software development.',
-              'I have already had contact with several areas of computing, from its theoretical bases to development itself.',
-              'Throughout the course, I will have contact with several areas of computing, such as web development, mobile development, game development, artificial intelligence, among others.',
-            ],
-          },
-        },
-        {
-          name: 'Technical Course in Systems Development',
-          url: 'http://eteceudecioadamantina.com.br/',
-          description: {
-            name: 'High School integrated with Technical Course in Systems Development at ',
-            organization: 'ETEC Prof. Eudécio Luiz Vicente',
-            startDate: createLocalDate(2020, 1, 2),
-            endDate: createLocalDate(2022, 12, 31),
-            isFinished: true,
-            activityDescription: [
-              'In this course was where I had the first contact with the area of software development, and it was where I decided that this was what I wanted to do.',
-              'I learned the basics of development, from how a computer works to how to develop a web system.',
-              'I also had contact with several programming languages, such as Java, C#, PHP, Flutter, among others.',
-              'In addition to programming languages, I also learned about databases, computer networks and graphic design.',
-            ],
-          },
-        },
-      ],
-    },
-  ],
+  [LanguagesEnum.PT_BR]: createCareer(LanguagesEnum.PT_BR),
+  [LanguagesEnum.EN_US]: createCareer(LanguagesEnum.EN_US),
 };
