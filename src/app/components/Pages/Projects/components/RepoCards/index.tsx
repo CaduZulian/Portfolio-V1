@@ -12,7 +12,7 @@ import styles from './styles.module.scss';
 import { githubColorLanguages } from '../../constants';
 
 // types
-import { IGithubRepository } from '../../models';
+import { IGithubRepository, isGithubRepository } from '../../models';
 
 export const RepoCards = () => {
   const [githubReposData, setGithubReposData] = useState<IGithubRepository[]>(
@@ -20,25 +20,24 @@ export const RepoCards = () => {
   );
 
   const getGithubRepos = async () => {
-    const response = await fetch(
-      `https://api.github.com/users/${process.env.NEXT_PUBLIC_GITHUB_USERNAME}/repos?sort=updated`,
-      {
-        next: {
-          revalidate: 60 * 60, // 1 hour
-        },
-      },
-    );
-    const data = await response.json();
+    try {
+      const response = await fetch('/api/github/projects');
+      const data: unknown = await response.json();
 
-    const githubReposData: IGithubRepository[] = data
-      .filter((repo: IGithubRepository) => {
-        return (
-          repo.description !== null && repo.topics.includes('project-image')
-        );
-      })
-      .slice(0, 4);
+      if (!response.ok) {
+        console.error('Error fetching GitHub repositories:', data);
+        return;
+      }
 
-    setGithubReposData(githubReposData);
+      if (!Array.isArray(data) || !data.every(isGithubRepository)) {
+        console.error('Unexpected response when fetching GitHub repositories');
+        return;
+      }
+
+      setGithubReposData(data);
+    } catch (error) {
+      console.error('Error fetching GitHub repositories:', error);
+    }
   };
 
   useEffect(() => {
@@ -83,7 +82,9 @@ export const RepoCards = () => {
                   <Clock />
 
                   <span>
-                    {format(new Date(repo.updated_at), 'MMM dd, yyyy')}
+                    {repo.pushed_at
+                      ? format(new Date(repo.pushed_at), 'MMM dd, yyyy')
+                      : '—'}
                   </span>
                 </div>
 
@@ -108,7 +109,7 @@ export const RepoCards = () => {
                       height: '1.25rem',
                       borderRadius: '50%',
                       backgroundColor: (githubColorLanguages as any)[
-                        repo.language
+                        repo.language ?? ''
                       ]?.color,
                     }}
                   />

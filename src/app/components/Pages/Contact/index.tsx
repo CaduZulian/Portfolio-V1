@@ -24,7 +24,7 @@ export default function Contact() {
   const { t } = useTranslation();
 
   const onSubmit: SubmitHandler<any> = (data) => {
-    toast.info('Enviando mensagem...');
+    toast.info(t.contact.sendingMessage);
 
     emailjs
       .send(
@@ -34,10 +34,10 @@ export default function Contact() {
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
       )
       .then(() => {
-        toast.success('Mensagem enviada com sucesso!');
+        toast.success(t.contact.messageSent);
       })
       .catch(() => {
-        toast.error('Ocorreu um erro ao enviar a mensagem');
+        toast.error(t.contact.messageError);
       });
   };
 

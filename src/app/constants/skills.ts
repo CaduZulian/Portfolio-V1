@@ -17,6 +17,33 @@ export type Skill = {
   iconUrl?: string;
 };
 
+export const featuredSkills: Skill[] = [
+  {
+    name: 'ReactJS',
+    iconUrl: '/icons/skills/react-2.svg',
+  },
+  {
+    name: 'VueJS',
+    iconUrl: '/icons/skills/vue-9.svg',
+  },
+  {
+    name: 'TypeScript',
+    iconUrl: '/icons/skills/typescript-2.svg',
+  },
+  {
+    name: 'Node.js',
+    iconUrl: '/icons/skills/nodejs-icon.svg',
+  },
+  {
+    name: '.NET',
+    iconUrl: '/icons/skills/dot-net-core-7.svg',
+  },
+  {
+    name: 'AWS',
+    iconUrl: '/icons/skills/aws-2.svg',
+  },
+];
+
 export const skillGroups: SkillGroup[] = [
   {
     type: SkillGroupType.FRONTEND,
@@ -52,19 +79,19 @@ export const skillGroups: SkillGroup[] = [
       {
         name: 'Vite',
         iconUrl: '/icons/skills/vitejs.svg',
-      }
+      },
     ],
   },
   {
     type: SkillGroupType.LANGUAGES,
     skills: [
       {
-        name: 'JavaScript',
-        iconUrl: '/icons/skills/javascript-1.svg',
-      },
-      {
         name: 'TypeScript',
         iconUrl: '/icons/skills/typescript-2.svg',
+      },
+      {
+        name: 'JavaScript',
+        iconUrl: '/icons/skills/javascript-1.svg',
       },
       {
         name: 'HTML',
@@ -89,7 +116,7 @@ export const skillGroups: SkillGroup[] = [
       {
         name: 'PHP',
         iconUrl: '/icons/skills/php-6.svg',
-      }
+      },
     ],
   },
   {

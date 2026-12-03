@@ -15,21 +15,24 @@ export const translations = {
     introduction: {
       title1: 'Olá, eu sou',
       title2: 'Carlos Eduardo Zulian',
-      subtitle: 'Desenvolvedor Front End',
+      subtitle: 'Desenvolvedor Fullstack · Especializado em Frontend',
       downloadCV: 'Baixar CV',
+      downloadCV_PT_BR: 'PT-BR',
+      downloadCV_EN_US: 'EN-US',
       learnMore: 'Saiba mais',
       userImageAlt: 'Carlos Eduardo Zulian',
     },
     aboutMe: {
       title: 'Sobre mim',
       paragraphs: [
-        'Sou desenvolvedor web desde 2021, com foco em front-end e experiência sólida na construção de interfaces eficientes, escaláveis e alinhadas a design systems. Atuo consumindo APIs REST, aplicando clean code, realizando testes unitários e colaborando em equipes.',
-        'Trabalho principalmente com React.js, Next.js, Vue.js e Nuxt.js, além de possuir experiência com React Native e Node.js, utilizando JavaScript e TypeScript. Também tenho vivência com .NET, Razor Pages, HTMX, AWS e PostgreSQL. No ecossistema de front-end e produtividade, utilizo Git, GitHub, Figma, SASS, Tailwind, Styled-Components, NPM/Yarn, Vite, Webpack e outros.',
-        'Minha trajetória começou em 2020, no ensino médio técnico em Desenvolvimento de Sistemas, com contato direto com C#, PHP, JavaScript, MySQL e desenvolvimento mobile com Java e Flutter. Atualmente curso Ciência da Computação e continuo ampliando meus conhecimentos, sempre buscando novos desafios e aprimorando minhas habilidades no desenvolvimento web e full stack.',
+        'Sou desenvolvedor fullstack com especialização em frontend e atuação profissional desde 2021. Trabalho na construção e evolução de produtos SaaS, plataformas corporativas e sistemas de monitoramento em tempo real, com experiência em aplicações para os setores jurídico, agrícola e de gestão pública.',
+        'Minha atuação combina desenvolvimento com React, Vue e TypeScript, construção de APIs e funcionalidades com Node.js e .NET, além de infraestrutura AWS. Ao longo da carreira, participei da modernização de sistemas legados, implementação de micro-frontends e sistemas de design, otimização de aplicações geoespaciais e integração de inteligência artificial em produtos.',
+        'Sou bacharel em Ciência da Computação e técnico em Desenvolvimento de Sistemas. Tenho interesse em desafios que envolvem arquitetura de aplicações, qualidade de software e evolução de produtos, conectando decisões técnicas às necessidades dos usuários.',
       ],
     },
     skills: {
       title: 'Habilidades',
+      featuredStack: 'Stack principal',
       [SkillGroupType.FRONTEND]: 'Frontend & Frameworks',
       [SkillGroupType.LANGUAGES]: 'Linguagens & Marcação',
       [SkillGroupType.STYLING]: 'Estilização',
@@ -47,6 +50,9 @@ export const translations = {
     },
     contact: {
       title: 'Entre em contato',
+      sendingMessage: 'Enviando mensagem...',
+      messageSent: 'Mensagem enviada com sucesso!',
+      messageError: 'Ocorreu um erro ao enviar a mensagem.',
       form: {
         namePlaceholder: 'Nome',
         nameRequiredMessage: 'Nome é obrigatório',
@@ -73,21 +79,24 @@ export const translations = {
     introduction: {
       title1: "Hi, I'm",
       title2: 'Carlos Eduardo Zulian',
-      subtitle: 'Front End Developer',
+      subtitle: 'Full-Stack Developer · Frontend Specialist',
       downloadCV: 'Download CV',
+      downloadCV_PT_BR: 'PT-BR',
+      downloadCV_EN_US: 'EN-US',
       learnMore: 'Learn more',
       userImageAlt: 'Carlos Eduardo Zulian',
     },
     aboutMe: {
       title: 'About me',
       paragraphs: [
-        'I`ve been a web developer since 2021, focusing on front-end development with solid experience in building efficient, scalable interfaces aligned with design systems. I work with REST APIs, apply clean code practices, write unit tests, and collaborate in team environments.',
-        'I primarily work with React.js, Next.js, Vue.js, and Nuxt.js, and I also have experience with React Native and Node.js, using both JavaScript and TypeScript. I also have experience with .NET, Razor Pages, HTMX, AWS, and PostgreSQL. In the front-end ecosystem and productivity tooling, I use Git, GitHub, Figma, SASS, Tailwind, Styled-Components, NPM/Yarn, Vite, Webpack, and more.',
-        'My journey began in 2020 during my technical high school program in Systems Development, where I worked directly with C#, PHP, JavaScript, MySQL, and mobile development using Java and Flutter. I am currently pursuing a degree in Computer Science and continue expanding my knowledge, always seeking new challenges and improving my skills in web and full-stack development.',
+        'I’m a full-stack developer specializing in frontend development, with professional experience since 2021. I build and evolve SaaS products, enterprise platforms, and real-time monitoring systems, with experience across legal technology, agriculture, and public-sector management software.',
+        'My work combines React, Vue, and TypeScript development with APIs and backend features built using Node.js and .NET, as well as AWS infrastructure. Throughout my career, I have contributed to legacy-system modernization, micro-frontends, design systems, geospatial performance optimization, and the integration of AI into software products.',
+        'I hold a bachelor’s degree in Computer Science and a technical diploma in Systems Development. I’m interested in challenges involving application architecture, software quality, and product evolution, connecting technical decisions to users’ needs.',
       ],
     },
     skills: {
       title: 'Skills',
+      featuredStack: 'Core stack',
       [SkillGroupType.FRONTEND]: 'Frontend & Frameworks',
       [SkillGroupType.LANGUAGES]: 'Languages & Markup',
       [SkillGroupType.STYLING]: 'Styling',
@@ -105,6 +114,9 @@ export const translations = {
     },
     contact: {
       title: 'Get in touch',
+      sendingMessage: 'Sending message...',
+      messageSent: 'Message sent successfully!',
+      messageError: 'There was an error sending your message.',
       form: {
         namePlaceholder: 'Name',
         nameRequiredMessage: 'Name is required',

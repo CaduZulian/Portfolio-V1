@@ -50,11 +50,21 @@ A parte de Carreira também possui internacionalização, mas fica armazenada em
 
 ## Carreira
 
-A parte de carreira está armazenada em um arquivo [career.ts](src\app\constants\career.ts) na pasta de constantes. 
+A parte de carreira está armazenada em um arquivo [career.json](src/data/career.json) na pasta de dados.
 
-Essa parte também possui internacionalização, funcionando de forma muito semelhante ao resto do sistema nesse quesito
+Essa parte também possui internacionalização, com os títulos e atividades separados por idioma. As datas e os dados das instituições são compartilhados entre as traduções.
 
-Para realizar qualquer atualização nessa aba, basta atualizar o JSON, alterando em todas as linguas disponíveis
+Para realizar qualquer atualização nessa aba, basta editar o JSON, alterando os textos em todas as línguas disponíveis. As experiências ficam em `experience`, com os cargos de cada empresa em `roles`, e as formações ficam em `education`.
+
+> As datas devem seguir o formato `AAAA-MM-DD`. Para experiências ou formações em andamento, utilize `null` em `endDate`.
+
+O arquivo pode ser editado diretamente pela interface do GitHub. Ao salvar um commit na branch de publicação, a atualização será publicada pelo novo build, caso o deploy automático esteja configurado.
+
+## Projetos
+
+Os projetos são carregados automaticamente do GitHub, utilizando o usuário definido em `NEXT_PUBLIC_GITHUB_USERNAME`. Para exibir um repositório, adicione uma descrição, a topic `project-image` e uma imagem em `.github/project-image.png`.
+
+São exibidos até quatro projetos, selecionados entre os 100 primeiros repositórios retornados, ordenados pela data do último push de código (`pushed_at`), que também é exibida nos cards.
 
 ## Rodando o projeto (desenvolvimento)
 
