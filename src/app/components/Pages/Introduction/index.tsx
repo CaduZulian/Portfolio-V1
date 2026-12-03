@@ -12,24 +12,31 @@ import { useTranslation } from '@/app/context/TranslateContext';
 
 // components
 import { ButtonLink } from '../../ButtonLink';
-import { ButtonDropdown } from '../../ButtonDropdown';
+import { ButtonDropdown, ButtonDropdownProps } from '../../ButtonDropdown';
 import { useMemo } from 'react';
 
 export default function Introduction() {
   const { t } = useTranslation();
 
-  const DownloadCVOptions = useMemo(() => [
-    {
-      label: t.introduction.downloadCV_PT_BR,
-      href: process.env.NEXT_PUBLIC_CV_PT_BR_URL ?? '',
-      target: '_blank',
-    },
-    {
-      label: t.introduction.downloadCV_EN_US,
-      href: process.env.NEXT_PUBLIC_CV_EN_US_URL ?? '',
-      target: '_blank',
-    },
-  ], [t.introduction.downloadCV_PT_BR, t.introduction.downloadCV_EN_US]);
+  const DownloadCVOptions = useMemo(() => {
+    const options: ButtonDropdownProps['options'] = [];
+
+    process.env.NEXT_PUBLIC_CV_PT_BR_URL &&
+      options.push({
+        label: t.introduction.downloadCV_PT_BR,
+        href: process.env.NEXT_PUBLIC_CV_PT_BR_URL ?? '',
+        target: '_blank',
+      });
+
+    process.env.NEXT_PUBLIC_CV_EN_US_URL &&
+      options.push({
+        label: t.introduction.downloadCV_EN_US,
+        href: process.env.NEXT_PUBLIC_CV_EN_US_URL ?? '',
+        target: '_blank',
+      });
+
+    return options;
+  }, [t.introduction.downloadCV_PT_BR, t.introduction.downloadCV_EN_US]);
 
   return (
     <section className={styles.container} id='introduction'>

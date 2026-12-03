@@ -2,13 +2,13 @@
 
 import { ComponentProps, useEffect, useId, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown } from 'react-feather';
+import { ChevronDown, ExternalLink, Link, Share } from 'react-feather';
 
 import { Button } from '../Button';
 import { ButtonLink } from '../ButtonLink';
 import styles from './styles.module.scss';
 
-type ButtonDropdownProps = Omit<
+export type ButtonDropdownProps = Omit<
   ComponentProps<typeof Button>,
   'onClick' | 'aria-expanded' | 'aria-controls'
 > & {
@@ -16,6 +16,7 @@ type ButtonDropdownProps = Omit<
     label: string;
     href: string;
     target?: ComponentProps<typeof ButtonLink>['target'];
+    color?: ComponentProps<typeof ButtonLink>['color'];
   }>;
 };
 
@@ -26,8 +27,22 @@ export const ButtonDropdown = ({
   ...rest
 }: ButtonDropdownProps) => {
   const [isOpen, setIsOpen] = useState(false);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const optionsId = useId();
+
+  const handleOnBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setIsOpen(false);
+    }
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') {
+      setIsOpen(false);
+      containerRef.current?.querySelector('button')?.focus();
+    }
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -39,6 +54,7 @@ export const ButtonDropdown = ({
     };
 
     document.addEventListener('pointerdown', closeOnOutsideClick);
+
     return () =>
       document.removeEventListener('pointerdown', closeOnOutsideClick);
   }, [isOpen]);
@@ -47,17 +63,8 @@ export const ButtonDropdown = ({
     <div
       ref={containerRef}
       className={styles.container}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          setIsOpen(false);
-        }
-      }}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          setIsOpen(false);
-          containerRef.current?.querySelector('button')?.focus();
-        }
-      }}
+      onBlur={handleOnBlur}
+      onKeyDown={handleKeyDown}
     >
       <Button
         {...rest}
@@ -128,7 +135,7 @@ export const ButtonDropdown = ({
             }}
           >
             <ButtonLink
-              color={color}
+              color={option.color ?? color}
               href={option.href}
               target={option.target}
               rel={
@@ -136,7 +143,7 @@ export const ButtonDropdown = ({
               }
               onClick={() => setIsOpen(false)}
             >
-              {option.label}
+              {option.label} <ExternalLink />
             </ButtonLink>
           </motion.div>
         ))}

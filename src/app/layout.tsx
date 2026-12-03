@@ -21,9 +21,9 @@ import './globals.scss';
 import { getSystemLanguage } from './utils';
 
 export const metadata: Metadata = {
-  title: 'CaduZulian | Web Developer',
+  title: 'Carlos Eduardo Zulian | Desenvolvedor Fullstack',
   description:
-    'Carlos Eduardo Zulian is a Web Developer  who builds accessible, inclusive products and digital experiences for the web.',
+    'Desenvolvedor fullstack com especialização em frontend. Experiência com React, Vue, TypeScript, .NET, AWS, micro-frontends e sistemas de design.',
   themeColor: '#171717',
   manifest: '/manifest.json',
   viewport: {
@@ -35,6 +35,9 @@ export const metadata: Metadata = {
     'web developer',
     'front-end developer',
     'front-end',
+    'full-stack developer',
+    'fullstack developer',
+    'backend developer',
     'developer',
     'web',
     'react',
@@ -158,31 +161,31 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: 'website',
-    siteName: 'CaduZulian | Web Developer',
-    title: 'CaduZulian | Web Developer',
+    siteName: 'CaduZulian.dev',
+    title: 'Carlos Eduardo Zulian | Desenvolvedor Fullstack',
     url: process.env.NEXT_PUBLIC_SITE_URL,
     description:
-      'Carlos Eduardo Zulian is a Web Developer  who builds accessible, inclusive products and digital experiences for the web.',
+      'Desenvolvedor fullstack com especialização em frontend. Experiência com React, Vue, TypeScript, .NET, AWS, micro-frontends e sistemas de design.',
     images: [
       {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'CaduZulian | Web Developer',
+        alt: 'Carlos Eduardo Zulian | Desenvolvedor Fullstack',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
     creator: '@cadu_zulian',
-    title: 'CaduZulian | Web Developer',
+    title: 'Carlos Eduardo Zulian | Desenvolvedor Fullstack',
     description:
-      'Carlos Eduardo Zulian is a Web Developer  who builds accessible, inclusive products and digital experiences for the web.',
+      'Desenvolvedor fullstack com especialização em frontend. Experiência com React, Vue, TypeScript, .NET, AWS, micro-frontends e sistemas de design.',
     images: {
       url: '/images/og-image.png',
       width: 1200,
       height: 630,
-      alt: 'CaduZulian | Web Developer',
+      alt: 'Carlos Eduardo Zulian | Desenvolvedor Fullstack',
     },
   },
 };
@@ -195,11 +198,15 @@ export default function RootLayout({
   return (
     <html lang={getSystemLanguage().name}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel='preconnect' href='https://fonts.googleapis.com' />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap"
-          rel="stylesheet"
+          rel='preconnect'
+          href='https://fonts.gstatic.com'
+          crossOrigin=''
+        />
+        <link
+          href='https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap'
+          rel='stylesheet'
         />
       </head>
 
