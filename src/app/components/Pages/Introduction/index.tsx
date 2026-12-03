@@ -12,9 +12,31 @@ import { useTranslation } from '@/app/context/TranslateContext';
 
 // components
 import { ButtonLink } from '../../ButtonLink';
+import { ButtonDropdown, ButtonDropdownProps } from '../../ButtonDropdown';
+import { useMemo } from 'react';
 
 export default function Introduction() {
   const { t } = useTranslation();
+
+  const DownloadCVOptions = useMemo(() => {
+    const options: ButtonDropdownProps['options'] = [];
+
+    process.env.NEXT_PUBLIC_CV_PT_BR_URL &&
+      options.push({
+        label: t.introduction.downloadCV_PT_BR,
+        href: process.env.NEXT_PUBLIC_CV_PT_BR_URL ?? '',
+        target: '_blank',
+      });
+
+    process.env.NEXT_PUBLIC_CV_EN_US_URL &&
+      options.push({
+        label: t.introduction.downloadCV_EN_US,
+        href: process.env.NEXT_PUBLIC_CV_EN_US_URL ?? '',
+        target: '_blank',
+      });
+
+    return options;
+  }, [t.introduction.downloadCV_PT_BR, t.introduction.downloadCV_EN_US]);
 
   return (
     <section className={styles.container} id='introduction'>
@@ -37,20 +59,16 @@ export default function Introduction() {
         </div>
 
         <div className={styles.buttonsGroup}>
-          <ButtonLink
+          <ButtonDropdown
             color='green'
-            href={process.env.NEXT_PUBLIC_CV_URL ?? ''}
-            target='_blank'
+            options={DownloadCVOptions}
             initial={{ opacity: 0, x: -100 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             viewport={{ once: true }}
-            variants={{
-              hidden: { opacity: 1 },
-            }}
           >
             {t.introduction.downloadCV}
-          </ButtonLink>
+          </ButtonDropdown>
 
           <ButtonLink
             color='white'
